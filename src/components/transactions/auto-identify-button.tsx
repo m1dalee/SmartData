@@ -16,12 +16,12 @@ export function AutoIdentifyButton({ unknownCount }: { unknownCount: number }) {
   const [details, setDetails] = useState<string[]>([]);
 
   return (
-    <div className="space-y-3 rounded-2xl border border-brand/20 bg-brand/5 p-4 shadow-sm">
+    <div className="space-y-3 rounded-3xl border border-[#9f8afc]/20 bg-gradient-to-br from-[#9f8afc]/[0.08] via-[#0e0e10] to-[#7fd4f0]/[0.04] p-5">
       <div>
-        <p className="font-medium text-foreground">
+        <p className="text-[15px] font-semibold tracking-[-0.02em] text-foreground">
           {unknownCount} paiement{unknownCount > 1 ? "s" : ""} non identifié{unknownCount > 1 ? "s" : ""}
         </p>
-        <p className="text-sm text-muted-foreground">
+        <p className="mt-1 text-[13px] text-muted-foreground">
           Sources : libellé bancaire → Wikipedia → Bing (DuckDuckGo en secours)
         </p>
       </div>
@@ -38,7 +38,7 @@ export function AutoIdentifyButton({ unknownCount }: { unknownCount: number }) {
             })
           }
         >
-          <Search className="mr-2 h-4 w-4" />
+          <Search className="mr-1 h-4 w-4" />
           {pending ? "Recherche en cours..." : "Identifier par recherche web (15)"}
         </Button>
 
@@ -54,14 +54,14 @@ export function AutoIdentifyButton({ unknownCount }: { unknownCount: number }) {
             })
           }
         >
-          <ArrowLeftRight className="mr-2 h-4 w-4" />
+          <ArrowLeftRight className="mr-1 h-4 w-4" />
           Classer les virements
         </Button>
       </div>
 
       {message && <p className="text-sm text-foreground">{message}</p>}
       {details.length > 0 && (
-        <ul className="max-h-40 overflow-y-auto rounded-lg bg-background/80 p-2 text-xs text-muted-foreground">
+        <ul className="max-h-40 overflow-y-auto rounded-xl border border-border bg-[#0a0a0b] p-2.5 text-xs text-muted-foreground">
           {details.map((line, i) => (
             <li key={i} className="py-0.5">
               {line}

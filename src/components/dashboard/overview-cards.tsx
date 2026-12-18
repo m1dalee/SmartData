@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+﻿import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/format";
 import { ArrowDownRight, ArrowUpRight, PiggyBank, Wallet } from "lucide-react";
 
@@ -16,26 +16,26 @@ export function OverviewCards({ income, expenses, savings, totalBalance, transac
       title: "Revenus du mois",
       value: formatCurrency(income),
       icon: ArrowUpRight,
-      tone: "text-emerald-600",
+      tone: "text-money-in",
     },
     {
       title: "Dépenses du mois",
       value: formatCurrency(expenses),
       icon: ArrowDownRight,
-      tone: "text-rose-600",
+      tone: "text-money-out",
     },
     {
       title: "Épargne du mois",
       value: formatCurrency(savings),
       icon: PiggyBank,
-      tone: savings >= 0 ? "text-emerald-600" : "text-rose-600",
+      tone: savings >= 0 ? "text-money-in" : "text-money-out",
     },
     {
       title: "Solde cumulé",
       value: formatCurrency(totalBalance),
       subtitle: `${transactionCount} opérations ce mois`,
       icon: Wallet,
-      tone: totalBalance >= 0 ? "text-emerald-600" : "text-rose-600",
+      tone: totalBalance >= 0 ? "text-money-in" : "text-money-out",
     },
   ];
 

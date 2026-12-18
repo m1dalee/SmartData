@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useTransition } from "react";
 import { deleteTransaction } from "@/app/actions/transactions";
@@ -67,7 +67,7 @@ export function TransactionList({ rows }: { rows: Row[] }) {
               <Badge variant="outline">{transaction.source === "import" ? "Banque" : "Manuel"}</Badge>
             </TableCell>
             <TableCell
-              className={`text-right font-medium ${transaction.amount >= 0 ? "text-emerald-600" : "text-rose-600"}`}
+              className={`text-right font-medium ${transaction.amount >= 0 ? "text-money-in" : "text-money-out"}`}
             >
               {formatCurrency(transaction.amount)}
             </TableCell>

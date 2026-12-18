@@ -26,16 +26,16 @@ export function ImportReminderBanner({
   if (!needsImport && !stale) return null;
 
   return (
-    <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-amber-950 sm:flex sm:items-center sm:justify-between sm:gap-4">
+    <div className="rounded-3xl border border-[#ffb86b]/25 bg-[#ffb86b]/[0.08] px-5 py-4 text-[#ffe3c2] sm:flex sm:items-center sm:justify-between sm:gap-4">
       <div className="flex gap-3">
-        <Upload className="mt-0.5 h-5 w-5 shrink-0" />
+        <Upload className="mt-0.5 h-5 w-5 shrink-0 text-[#ffb86b]" />
         <div className="text-sm">
           {needsImport ? (
             <>
-              <p className="font-semibold">
+              <p className="font-semibold text-[#fff1dd]">
                 {tursoConnected ? "Base connectée, mais vide" : "Importez votre CSV pour démarrer"}
               </p>
-              <p className="mt-0.5 text-amber-900/80">
+              <p className="mt-0.5 text-[#e8c9a4]">
                 {tursoConnected ? (
                   <>
                     L&apos;app interroge Turso ({databaseHost ?? "base configurée"}) —{" "}
@@ -50,8 +50,8 @@ export function ImportReminderBanner({
             </>
           ) : (
             <>
-              <p className="font-semibold">Mise à jour conseillée</p>
-              <p className="mt-0.5 text-amber-900/80">
+              <p className="font-semibold text-[#fff1dd]">Mise à jour conseillée</p>
+              <p className="mt-0.5 text-[#e8c9a4]">
                 Dernier import {formatRelativeImportDate(lastImportedAt!)} — réimportez pour le
                 prévisionnel carte et les nouvelles dépenses.
               </p>
@@ -59,7 +59,7 @@ export function ImportReminderBanner({
           )}
         </div>
       </div>
-      <Button asChild size="sm" className="mt-3 w-full bg-amber-900 hover:bg-amber-950 sm:mt-0 sm:w-auto">
+      <Button asChild size="sm" className="mt-3 w-full sm:mt-0 sm:w-auto">
         <Link href="/import">Importer</Link>
       </Button>
     </div>

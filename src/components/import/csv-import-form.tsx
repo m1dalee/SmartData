@@ -57,22 +57,22 @@ export function CsvImportForm({
   return (
     <div className="space-y-6">
       {importedCount > 0 ? (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-950">
+        <div className="rounded-2xl border border-[#86e3c6]/20 bg-[#86e3c6]/[0.06] px-4 py-3 text-sm text-[#d7f7ee]">
           <p>
             <strong>{importedCount}</strong> transaction(s) en base.
           </p>
           {lastImportedAt && (
-            <p className="mt-1 text-emerald-900/80">
+            <p className="mt-1 text-[#a9dccd]">
               Dernier import : {formatRelativeImportDate(lastImportedAt)}
               {latestTransactionDate ? ` · données jusqu'au ${latestTransactionDate}` : ""}
             </p>
           )}
-          <Link href="/" className="mt-2 inline-block font-medium underline">
+          <Link href="/" className="mt-2 inline-block font-medium text-money-in underline underline-offset-4">
             Voir le tableau de bord
           </Link>
         </div>
       ) : (
-        <p className="rounded-xl border bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
+        <p className="rounded-2xl border border-border bg-[#0a0a0b] px-4 py-3 text-sm text-muted-foreground">
           Importez un CSV Crédit Agricole pour alimenter votre budget et votre objectif 30K.
         </p>
       )}
@@ -85,7 +85,7 @@ export function CsvImportForm({
         }}
       >
         <div className="space-y-3">
-          <Label htmlFor="file" className="text-base font-semibold">
+          <Label htmlFor="file" className="text-[15px] font-semibold text-foreground">
             Fichier CSV
           </Label>
 
@@ -106,33 +106,41 @@ export function CsvImportForm({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex w-full flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-brand/30 bg-brand/5 px-4 py-8 text-center transition hover:border-brand/50 hover:bg-brand/10 active:scale-[0.99]"
+            className="group flex w-full cursor-pointer flex-col items-center gap-3 rounded-3xl border border-dashed border-[#2a2a2f] bg-[#0a0a0b] px-4 py-10 text-center transition hover:border-[#9f8afc]/50 hover:bg-[#9f8afc]/[0.04] active:scale-[0.995]"
           >
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-brand-foreground shadow-md">
-              <FileUp className="h-7 w-7" />
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-aurora text-[#09090b] shadow-[0_12px_44px_-12px_rgba(159,138,252,0.7)] transition-transform duration-200 group-hover:scale-105">
+              <FileUp className="h-6 w-6" />
             </span>
-            <span className="text-lg font-bold text-foreground">Choisir mon CSV</span>
+            <span className="text-base font-semibold tracking-tight text-foreground">
+              Choisir mon CSV
+            </span>
             <span className="text-sm text-muted-foreground">
               {selectedFileName ?? "Depuis Fichiers, Mail ou Drive"}
             </span>
           </button>
 
           <p className="text-xs text-muted-foreground">
-            Par défaut, le nouveau CSV <strong>remplace</strong> l&apos;ancien import.
+            Par défaut, le nouveau CSV <strong className="font-medium text-foreground">remplace</strong> l&apos;ancien import.
           </p>
         </div>
 
-        <label className="flex items-start gap-3 rounded-xl border bg-muted/30 p-3 text-sm">
-          <input type="checkbox" name="keepExisting" className="mt-1 h-4 w-4 rounded border" />
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-card p-4 text-sm">
+          <input type="checkbox" name="keepExisting" className="mt-0.5 h-4 w-4 rounded accent-[#9f8afc]" />
           <span>
-            <strong>Ajouter sans remplacer</strong>
+            <strong className="font-medium text-foreground">Ajouter sans remplacer</strong>
             <span className="mt-0.5 block text-muted-foreground">
               Idéal pour une mise à jour hebdo : seules les nouvelles lignes sont importées.
             </span>
           </span>
         </label>
 
-        <Button type="submit" disabled={pending} size="lg" className="h-12 w-full text-base">
+        <Button
+          type="submit"
+          variant="gradient"
+          disabled={pending}
+          size="lg"
+          className="h-12 w-full text-[15px]"
+        >
           {pending
             ? "Import en cours..."
             : importedCount > 0
@@ -144,10 +152,10 @@ export function CsvImportForm({
           <p
             className={`text-sm whitespace-pre-wrap ${
               messageTone === "success"
-                ? "text-emerald-600"
+                ? "text-money-in"
                 : messageTone === "info"
-                  ? "text-blue-600"
-                  : "text-rose-600"
+                  ? "text-[#7fd4f0]"
+                  : "text-money-out"
             }`}
           >
             {message}
@@ -156,7 +164,7 @@ export function CsvImportForm({
       </form>
 
       {importedCount > 0 && (
-        <div className="border-t pt-4">
+        <div className="border-t border-border pt-4">
           <Button
             type="button"
             variant="outline"

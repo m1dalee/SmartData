@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { TransactionRow } from "@/app/actions/transactions";
 import type { Category } from "@/lib/db/schema";
@@ -87,23 +86,25 @@ export function TransactionsExplorer({
   return (
     <>
       <div className="space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               placeholder="Rechercher un paiement..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9"
+              className="pl-10"
             />
           </div>
-          <div className="flex gap-2">
+          <div className="inline-flex shrink-0 self-start rounded-full border border-border bg-[#0a0a0b] p-1 sm:self-auto">
             <button
               type="button"
               onClick={() => setGroupMode("date")}
               className={cn(
-                "rounded-lg border px-3 py-2 text-sm",
-                groupMode === "date" && "border-brand bg-brand/10 text-brand",
+                "cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors",
+                groupMode === "date"
+                  ? "bg-[#f5f5f7] text-[#09090b]"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               Par mois
@@ -112,8 +113,10 @@ export function TransactionsExplorer({
               type="button"
               onClick={() => setGroupMode("category")}
               className={cn(
-                "rounded-lg border px-3 py-2 text-sm",
-                groupMode === "category" && "border-brand bg-brand/10 text-brand",
+                "cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors",
+                groupMode === "category"
+                  ? "bg-[#f5f5f7] text-[#09090b]"
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               Par catégorie
@@ -129,8 +132,10 @@ export function TransactionsExplorer({
               setShowUncategorized(false);
             }}
             className={cn(
-              "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
-              categoryFilter === "all" && !showUncategorized && "border-brand bg-brand text-brand-foreground",
+              "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+              categoryFilter === "all" && !showUncategorized
+                ? "border-transparent bg-[#f5f5f7] text-[#09090b]"
+                : "border-border bg-[#0a0a0b] text-muted-foreground hover:border-[#2a2a2f] hover:text-foreground",
             )}
           >
             Tous ({rows.length})
@@ -143,8 +148,10 @@ export function TransactionsExplorer({
                 setCategoryFilter("all");
               }}
               className={cn(
-                "inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium",
-                showUncategorized && "border-amber-500 bg-amber-500 text-white",
+                "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+                showUncategorized
+                  ? "border-transparent bg-[#ffb86b] text-[#1a1208]"
+                  : "border-[#ffb86b]/25 bg-[#ffb86b]/[0.06] text-[#ffd9a8] hover:bg-[#ffb86b]/12",
               )}
             >
               <AlertCircle className="h-3 w-3" />
@@ -163,8 +170,10 @@ export function TransactionsExplorer({
                   setShowUncategorized(false);
                 }}
                 className={cn(
-                  "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
-                  categoryFilter === String(cat.id) && !showUncategorized && "text-white",
+                  "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+                  categoryFilter === String(cat.id) && !showUncategorized
+                    ? "border-transparent text-white"
+                    : "border-border bg-[#0a0a0b] text-muted-foreground hover:border-[#2a2a2f] hover:text-foreground",
                 )}
                 style={
                   categoryFilter === String(cat.id) && !showUncategorized
@@ -178,53 +187,64 @@ export function TransactionsExplorer({
           })}
         </div>
 
-        <p className="text-sm text-muted-foreground">
+        <p className="text-[13px] text-muted-foreground">
           {filtered.length} paiement(s) · Cliquez sur une ligne pour identifier la catégorie
         </p>
 
         {filtered.length === 0 ? (
-          <p className="py-12 text-center text-muted-foreground">Aucun paiement ne correspond à vos filtres.</p>
+          <p className="py-12 text-center text-sm text-muted-foreground">
+            Aucun paiement ne correspond à vos filtres.
+          </p>
         ) : (
           <div className="space-y-6">
             {grouped.map(([groupName, groupRows]) => {
               const groupTotal = groupRows.reduce((s, r) => s + r.transaction.amount, 0);
               return (
                 <div key={groupName}>
-                  <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-sm font-semibold capitalize text-muted-foreground">{groupName}</h3>
+                  <div className="mb-2 flex items-center justify-between px-1">
+                    <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                      {groupName}
+                    </h3>
                     <span
-                      className={`text-sm font-medium ${groupTotal >= 0 ? "text-emerald-600" : "text-rose-600"}`}
+                      className={`text-[13px] font-medium ${
+                        groupTotal >= 0 ? "text-money-in" : "text-money-out"
+                      }`}
                     >
                       {formatCurrency(groupTotal)}
                     </span>
                   </div>
-                  <div className="divide-y rounded-xl border bg-card">
+                  <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-[#0a0a0b]">
                     {groupRows.map((row) => (
                       <button
                         key={row.transaction.id}
                         type="button"
                         onClick={() => openRow(row)}
-                        className="flex w-full items-center gap-3 p-4 text-left transition-colors hover:bg-muted/50"
+                        className="flex w-full cursor-pointer items-center gap-3 p-4 text-left transition-colors hover:bg-white/[0.03]"
                       >
                         <div
                           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                          style={{ backgroundColor: row.category?.color ?? "#94a3b8" }}
+                          style={{ backgroundColor: row.category?.color ?? "#3f3f46" }}
                         >
                           {row.category?.name?.slice(0, 2).toUpperCase() ?? "?"}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate font-medium">{row.transaction.label}</p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="truncate text-[13px] font-medium">{row.transaction.label}</p>
+                          <p className="mt-0.5 text-xs text-muted-foreground">
                             {new Date(row.transaction.date).toLocaleDateString("fr-FR")}
                             {!row.category && (
-                              <Badge variant="outline" className="ml-2 border-amber-400 text-amber-700">
+                              <Badge
+                                variant="outline"
+                                className="ml-2 border-[#ffb86b]/30 bg-[#ffb86b]/[0.08] text-[#ffd9a8]"
+                              >
                                 À classer
                               </Badge>
                             )}
                           </p>
                         </div>
                         <span
-                          className={`shrink-0 font-semibold ${row.transaction.amount >= 0 ? "text-emerald-600" : "text-rose-600"}`}
+                          className={`shrink-0 text-[13px] font-semibold ${
+                            row.transaction.amount >= 0 ? "text-money-in" : "text-money-out"
+                          }`}
                         >
                           {formatCurrency(row.transaction.amount)}
                         </span>

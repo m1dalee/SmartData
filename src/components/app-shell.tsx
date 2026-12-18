@@ -30,53 +30,78 @@ export function AppShell({ title, subtitle, action, children }: AppShellProps) {
   const pathname = usePathname();
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="flex min-h-screen bg-background text-foreground">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 z-40 hidden h-screen w-[72px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar md:flex">
-        <Link
-          href="/"
-          className="flex h-16 items-center justify-center border-b border-sidebar-border"
-          aria-label="SmartData"
-        >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[oklch(0.42_0.12_275)] to-[oklch(0.52_0.14_285)] text-lg font-extrabold tracking-tight text-white shadow-sm shadow-indigo-900/20 transition-transform duration-300 hover:scale-105">
-            S
+      <aside className="sticky top-0 z-40 hidden h-screen w-[248px] shrink-0 flex-col border-r border-border bg-[#050506] px-5 py-6 lg:flex">
+        <Link href="/" className="flex items-start gap-0.5 px-2" aria-label="SmartData">
+          <span className="font-heading text-[22px] leading-none font-bold tracking-[-0.045em] text-foreground">
+            SmartData
           </span>
+          <span className="mt-0.5 text-[9px] font-semibold text-muted-foreground">TM</span>
         </Link>
-        <nav className="flex flex-1 flex-col items-center gap-1 py-4">
+
+        <nav className="mt-10 flex flex-1 flex-col gap-1">
+          <p className="mb-3 px-3 text-[10px] font-semibold tracking-[0.2em] text-[#5c5c64] uppercase">
+            Mon argent
+          </p>
           {links.map(({ href, label, icon: Icon }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link
                 key={href}
                 href={href}
-                title={label}
                 className={cn(
-                  "group relative flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-200",
+                  "group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
                   active
-                    ? "bg-brand text-brand-foreground shadow-md shadow-brand/25"
-                    : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                    ? "bg-[#1c1c1f] text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                    : "text-muted-foreground hover:bg-white/[0.04] hover:text-foreground",
                 )}
               >
-                <Icon className={cn("h-5 w-5 transition-transform duration-200", active && "scale-110")} />
-                <span className="pointer-events-none absolute left-full z-50 ml-3 hidden whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs font-medium text-background opacity-0 shadow-lg transition group-hover:opacity-100 xl:block">
-                  {label}
-                </span>
+                <Icon
+                  className={cn(
+                    "h-[18px] w-[18px] transition-colors",
+                    active ? "text-foreground" : "text-[#6b6b73] group-hover:text-foreground",
+                  )}
+                  strokeWidth={active ? 2.2 : 1.8}
+                />
+                {label}
+                {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-aurora" />}
               </Link>
             );
           })}
         </nav>
+
+        {/* Bottom callout */}
+        <div className="mt-6 rounded-3xl border border-border bg-card p-4">
+          <p className="text-[11px] font-medium text-muted-foreground">Routine hebdo</p>
+          <p className="mt-1 text-sm leading-snug font-semibold tracking-tight">
+            Mettre à jour vos paiements
+          </p>
+          <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+            Export Crédit Agricole en CSV, ~1 min depuis l&apos;iPhone.
+          </p>
+          <Link
+            href="/import"
+            className="mt-3.5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full bg-[#f5f5f7] text-[13px] font-semibold text-[#09090b] transition hover:bg-white active:scale-[0.98]"
+          >
+            <Upload className="h-3.5 w-3.5" />
+            Ouvrir l&apos;import
+          </Link>
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-border/80 bg-card/90 text-foreground backdrop-blur-md supports-[backdrop-filter]:bg-card/75">
-          <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <header className="border-b border-border/70 bg-background/80 backdrop-blur-xl">
+          <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-4 py-5 sm:px-6 sm:py-7 lg:flex-row lg:items-end lg:justify-between lg:px-10">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="text-[11px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
                 SmartData
               </p>
-              <h1 className="truncate text-xl font-bold tracking-tight sm:text-2xl">{title}</h1>
+              <h1 className="mt-2 truncate text-[32px] leading-none font-semibold tracking-[-0.045em] text-foreground sm:text-[40px] lg:text-[44px]">
+                {title}
+              </h1>
               {subtitle ? (
-                <p className="mt-0.5 truncate text-sm text-muted-foreground">{subtitle}</p>
+                <p className="mt-2.5 text-sm text-muted-foreground">{subtitle}</p>
               ) : null}
             </div>
             <div className="flex shrink-0 items-center gap-2">
@@ -84,8 +109,8 @@ export function AppShell({ title, subtitle, action, children }: AppShellProps) {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-muted/50 text-foreground transition hover:bg-muted"
                 aria-label="Actualiser"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition hover:border-[#2a2a2f] hover:bg-[#1c1c1f] hover:text-foreground"
               >
                 <RefreshCw className="h-4 w-4" />
               </button>
@@ -93,8 +118,12 @@ export function AppShell({ title, subtitle, action, children }: AppShellProps) {
           </div>
         </header>
 
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-5 pb-28 sm:px-6 sm:pt-7 lg:px-10 lg:pb-12">
+          {children}
+        </main>
+
         {/* Mobile bottom nav */}
-        <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border bg-card/95 px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+        <nav className="fixed inset-x-0 bottom-0 z-40 flex gap-1 border-t border-border bg-[#050506]/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
           {links.map(({ href, label, icon: Icon }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
@@ -102,20 +131,19 @@ export function AppShell({ title, subtitle, action, children }: AppShellProps) {
                 key={href}
                 href={href}
                 className={cn(
-                  "flex flex-1 flex-col items-center gap-0.5 rounded-lg py-1.5 text-[10px] font-medium transition-colors",
-                  active ? "text-brand" : "text-muted-foreground",
+                  "flex flex-1 flex-col items-center gap-1 rounded-2xl py-2 text-[10px] font-medium transition-colors",
+                  active ? "bg-[#1c1c1f] text-foreground" : "text-muted-foreground",
                 )}
               >
-                <Icon className={cn("h-5 w-5", active && "scale-110")} />
+                <Icon
+                  className={cn("h-5 w-5", active && "scale-105")}
+                  strokeWidth={active ? 2.2 : 1.8}
+                />
                 {label}
               </Link>
             );
           })}
         </nav>
-
-        <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-4 pb-24 sm:px-5 sm:py-6 md:pb-8">
-          {children}
-        </main>
       </div>
     </div>
   );

@@ -13,9 +13,9 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #2d3561 0%, #5b4fd6 100%)",
+          background: "linear-gradient(120deg, #7FD4F0 0%, #9F8AFC 50%, #FF8A6C 100%)",
           borderRadius: 36,
-          color: "white",
+          color: "#09090B",
           fontSize: 96,
           fontWeight: 800,
         }}

@@ -11,7 +11,7 @@ export default async function BudgetsPage() {
   return (
     <AppShell title="Budgets & épargne" subtitle="Planifiez vos dépenses et suivez vos objectifs">
       <div className="mx-auto max-w-6xl space-y-4">
-        <Card className="rounded-2xl shadow-sm ring-1 ring-black/5">
+        <Card>
           <CardHeader>
             <CardTitle>Budget mensuel par catégorie</CardTitle>
           </CardHeader>
@@ -20,7 +20,7 @@ export default async function BudgetsPage() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl shadow-sm ring-1 ring-black/5">
+        <Card>
           <CardHeader>
             <CardTitle>Objectifs d&apos;épargne</CardTitle>
           </CardHeader>

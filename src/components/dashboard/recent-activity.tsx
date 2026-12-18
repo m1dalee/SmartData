@@ -20,7 +20,7 @@ export function RecentActivity({
 
   return (
     <>
-      <div className="divide-y">
+      <div className="divide-y divide-border">
         {rows.length === 0 ? (
           <p className="py-6 text-center text-sm text-muted-foreground">Aucune transaction.</p>
         ) : (
@@ -32,17 +32,17 @@ export function RecentActivity({
                 setSelected(row);
                 setOpen(true);
               }}
-              className="flex w-full items-center gap-3 py-3 text-left transition-colors hover:bg-muted/40 first:pt-0 last:pb-0"
+              className="flex w-full cursor-pointer items-center gap-3 py-3 text-left transition-colors first:pt-0 last:pb-0 hover:bg-white/[0.02]"
             >
               <div
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                style={{ backgroundColor: row.category?.color ?? "#64748b" }}
+                style={{ backgroundColor: row.category?.color ?? "#3f3f46" }}
               >
                 {row.category?.name?.slice(0, 2).toUpperCase() ?? "?"}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">{row.transaction.label}</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="truncate text-[13px] font-medium">{row.transaction.label}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {new Date(row.transaction.date).toLocaleDateString("fr-FR", {
                     day: "numeric",
                     month: "short",
@@ -51,7 +51,9 @@ export function RecentActivity({
                 </p>
               </div>
               <span
-                className={`shrink-0 font-semibold ${row.transaction.amount >= 0 ? "text-emerald-600" : "text-rose-600"}`}
+                className={`shrink-0 text-[13px] font-semibold ${
+                  row.transaction.amount >= 0 ? "text-money-in" : "text-money-out"
+                }`}
               >
                 {formatCurrency(row.transaction.amount)}
               </span>
@@ -62,7 +64,7 @@ export function RecentActivity({
       </div>
 
       <div className="mt-4 text-center">
-        <Link href="/transactions" className="text-sm font-semibold text-brand hover:underline">
+        <Link href="/transactions" className="text-[13px] font-medium text-[#b4a4ff] hover:underline">
           Voir tous les paiements →
         </Link>
       </div>

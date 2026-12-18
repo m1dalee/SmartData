@@ -49,51 +49,67 @@ export function MainGoalCard({
   };
 
   return (
-    <article className="animate-fade-up stagger-6 relative overflow-hidden rounded-2xl bg-card p-5 shadow-sm ring-1 ring-black/5">
-      <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-money-in/10 blur-2xl" />
+    <article className="animate-fade-up stagger-6 relative overflow-hidden rounded-3xl border border-border bg-card p-5 sm:p-6">
+      <div className="pointer-events-none absolute -top-12 -right-10 h-36 w-36 rounded-full bg-[#9f8afc]/15 blur-3xl" />
 
       <div className="relative space-y-5">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-money-in text-white shadow-sm">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-aurora text-[#09090b]">
               <Target className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-sm font-medium text-muted-foreground">Objectif épargne</p>
-              <h2 className="text-xl font-extrabold tracking-tight">30 000 €</h2>
+              <p className="text-[13px] font-medium text-muted-foreground">Objectif épargne</p>
+              <h2 className="text-xl font-semibold tracking-[-0.03em]">30 000 €</h2>
             </div>
           </div>
           <div className="text-right">
-            <p className="text-3xl font-extrabold text-money-in">{clampedProgress.toFixed(1)} %</p>
-            <p className="text-xs text-muted-foreground">Total épargne</p>
+            <p className="text-aurora text-3xl leading-none font-semibold tracking-[-0.04em]">
+              {clampedProgress.toFixed(1)} %
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">Total épargne</p>
           </div>
         </div>
 
         <div className="space-y-2">
-          <Progress value={clampedProgress} className="h-3 bg-muted [&>div]:bg-money-in" />
+          <Progress value={clampedProgress} className="h-2.5" />
           <div className="flex justify-between text-sm">
-            <span className="font-semibold text-money-in">{formatCurrency(displayAmount)} épargnés</span>
+            <span className="font-medium text-money-in">
+              {formatCurrency(displayAmount)} épargnés
+            </span>
             <span className="text-muted-foreground">Objectif {formatCurrency(targetAmount)}</span>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-xl bg-muted/70 p-3">
-            <p className="text-xs text-muted-foreground">Épargne ce mois</p>
-            <p className={`font-bold ${monthlySavings >= 0 ? "text-money-in" : "text-money-out"}`}>
+          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-3.5">
+            <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+              Épargne ce mois
+            </p>
+            <p
+              className={`mt-1 text-lg font-semibold tracking-tight ${
+                monthlySavings >= 0 ? "text-money-in" : "text-money-out"
+              }`}
+            >
               {formatCurrency(monthlySavings)}
             </p>
           </div>
-          <div className="rounded-xl bg-muted/70 p-3">
-            <p className="text-xs text-muted-foreground">Depuis vos imports</p>
-            <p className={`font-bold ${periodSavings >= 0 ? "text-money-in" : "text-money-out"}`}>
+          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-3.5">
+            <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+              Depuis vos imports
+            </p>
+            <p
+              className={`mt-1 text-lg font-semibold tracking-tight ${
+                periodSavings >= 0 ? "text-money-in" : "text-money-out"
+              }`}
+            >
               {formatCurrency(periodSavings)}
             </p>
           </div>
         </div>
 
         {livretDeposits > 0 && (
-          <div className="rounded-xl border border-sky-200/80 bg-sky-50/80 p-3 text-xs text-sky-950">
+          <div className="rounded-2xl border border-[#7fd4f0]/20 bg-[#7fd4f0]/[0.06] p-3.5 text-xs text-[#cfeef8]">
             <p>
               Virements Livret détectés :{" "}
               <strong>{formatCurrency(livretDeposits)}</strong> vers ton Livret
@@ -104,7 +120,7 @@ export function MainGoalCard({
               )}
               .
             </p>
-            <p className="mt-1 text-sky-800">
+            <p className="mt-1 text-[#9cccdb]">
               Net période : {formatCurrency(livretNetInPeriod)} — le solde Livret (ex. 4 000 €) n&apos;est
               pas dans le CSV, indique-le ci-dessous.
             </p>
@@ -113,23 +129,26 @@ export function MainGoalCard({
 
         {remaining > 0 ? (
           <p className="text-sm text-muted-foreground">
-            Plus que <strong className="text-foreground">{formatCurrency(remaining)}</strong> pour les 30K
+            Plus que <strong className="font-semibold text-foreground">{formatCurrency(remaining)}</strong>{" "}
+            pour les 30K
           </p>
         ) : (
           <p className="text-sm font-semibold text-money-in">Objectif 30 000 € atteint !</p>
         )}
 
-        <div className="space-y-2 rounded-xl border border-border/80 bg-background/60 p-3">
+        <div className="space-y-2 rounded-2xl border border-border bg-[#0a0a0b] p-3.5">
           {needsBaseline && (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+            <div className="rounded-xl border border-[#ffb86b]/25 bg-[#ffb86b]/10 p-3 text-sm text-[#ffe3c2]">
               Ton Livret n&apos;apparaît pas dans le CSV du compte courant. Indique ton{" "}
               <strong>solde épargne total</strong> (ex. 4 000 €) pour un suivi correct.
             </div>
           )}
 
           {editing ? (
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Mon épargne totale (Livret + LDD…)</label>
+            <div className="space-y-2.5">
+              <label className="text-[13px] font-medium text-[#d4d4d8]">
+                Mon épargne totale (Livret + LDD…)
+              </label>
               <div className="flex gap-2">
                 <Input
                   type="number"
@@ -139,13 +158,13 @@ export function MainGoalCard({
                   onChange={(e) => setTotalInput(e.target.value)}
                   placeholder="Ex: 4000"
                 />
-                <Button size="sm" onClick={handleSaveTotal} disabled={pending}>
+                <Button size="sm" onClick={handleSaveTotal} disabled={pending} className="h-10 shrink-0">
                   Enregistrer
                 </Button>
               </div>
             </div>
           ) : (
-            <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
+            <Button variant="outline" size="sm" onClick={() => setEditing(true)} className="h-auto py-2 text-left whitespace-normal">
               Mon épargne totale : {formatCurrency(displayAmount)} — corriger
             </Button>
           )}

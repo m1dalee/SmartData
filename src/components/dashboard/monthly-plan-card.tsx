@@ -81,68 +81,76 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
   };
 
   return (
-    <article className="animate-fade-up overflow-hidden rounded-2xl bg-surface-hero text-surface-hero-foreground shadow-xl shadow-[oklch(0.21_0.045_275/0.35)] ring-1 ring-white/10">
-      <div className="border-b border-white/10 px-5 py-4 sm:px-6">
+    <article className="animate-fade-up relative overflow-hidden rounded-3xl border border-border bg-[#0e0e10]">
+      <div className="pointer-events-none absolute -top-24 right-0 h-56 w-56 rounded-full bg-[#9f8afc]/20 blur-[90px]" />
+      <div className="pointer-events-none absolute -top-10 right-28 h-40 w-40 rounded-full bg-[#7fd4f0]/10 blur-[80px]" />
+      <div className="pointer-events-none absolute top-0 -right-10 h-40 w-40 rounded-full bg-[#ff8a6c]/10 blur-[80px]" />
+
+      <div className="relative border-b border-border px-5 py-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-surface-hero-foreground/65">
+          <p className="text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
             Budget · {plan.payCycleLabel}
           </p>
-          <span className="rounded-full border border-white/10 bg-white/8 px-3 py-1 text-xs font-medium">
+          <span className="rounded-full border border-[#26262a] bg-white/[0.03] px-3 py-1 text-xs font-medium text-muted-foreground">
             {paydayHint}
           </span>
         </div>
       </div>
 
-      <div className="space-y-6 px-5 py-6 sm:px-6">
+      <div className="relative space-y-6 px-5 py-6 sm:px-6 sm:py-7">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-surface-hero-foreground/80">
+            <p className="text-sm font-medium text-muted-foreground">
               {remainingPositive ? "Reste à vivre avant la paye" : "Dépassement"}
             </p>
-            <p className="mt-1 text-5xl font-extrabold tracking-tight sm:text-6xl">
+            <p
+              className={`mt-2 text-5xl leading-none font-semibold tracking-[-0.05em] sm:text-6xl ${
+                remainingPositive ? "text-foreground" : "text-money-out"
+              }`}
+            >
               {formatCurrency(Math.abs(remaining))}
             </p>
           </div>
           <div className="w-full sm:max-w-xs">
-            <div className="mb-2 flex justify-between text-xs text-surface-hero-foreground/70">
+            <div className="mb-2 flex justify-between text-xs text-muted-foreground">
               <span>Enveloppe consommée</span>
               <span>{spentPercent.toFixed(0)} %</span>
             </div>
             <Progress
               value={spentPercent}
-              className={`h-2.5 bg-white/12 ${plan.isOverBudget ? "[&>div]:bg-money-out" : "[&>div]:bg-[oklch(0.72_0.12_285)]"}`}
+              className={`h-2 bg-white/10 ${plan.isOverBudget ? "[&>div]:bg-[#ff8a6c]" : ""}`}
             />
-            <p className="mt-2 text-right text-xs text-surface-hero-foreground/65">
+            <p className="mt-2 text-right text-xs text-muted-foreground">
               {formatCurrency(plan.expenses)} / {formatCurrency(plan.spendingEnvelope)}
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          <div className="rounded-xl border border-white/8 bg-white/6 p-3 text-center">
-            <Wallet className="mx-auto h-4 w-4 text-surface-hero-foreground/75" />
-            <p className="mt-2 text-[10px] font-medium uppercase tracking-wide text-surface-hero-foreground/55">
+          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-3 text-center sm:p-4">
+            <Wallet className="mx-auto h-4 w-4 text-[#7fd4f0]" />
+            <p className="mt-2 text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
               À vivre
             </p>
-            <p className="mt-0.5 text-base font-bold sm:text-lg">
+            <p className="mt-1 text-base font-semibold tracking-tight text-foreground sm:text-lg">
               {formatCurrency(plan.spendingEnvelope)}
             </p>
           </div>
-          <div className="rounded-xl border border-white/8 bg-white/6 p-3 text-center">
-            <PiggyBank className="mx-auto h-4 w-4 text-surface-hero-foreground/75" />
-            <p className="mt-2 text-[10px] font-medium uppercase tracking-wide text-surface-hero-foreground/55">
+          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-3 text-center sm:p-4">
+            <PiggyBank className="mx-auto h-4 w-4 text-[#b4a4ff]" />
+            <p className="mt-2 text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
               Épargne
             </p>
-            <p className="mt-0.5 text-base font-bold sm:text-lg">
+            <p className="mt-1 text-base font-semibold tracking-tight text-foreground sm:text-lg">
               {formatCurrency(plan.monthlySavingsTarget)}
             </p>
           </div>
-          <div className="rounded-xl border border-white/8 bg-white/6 p-3 text-center">
-            <CreditCard className="mx-auto h-4 w-4 text-surface-hero-foreground/75" />
-            <p className="mt-2 text-[10px] font-medium uppercase tracking-wide text-surface-hero-foreground/55">
+          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-3 text-center sm:p-4">
+            <CreditCard className="mx-auto h-4 w-4 text-[#ffb08f]" />
+            <p className="mt-2 text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
               Carte CB
             </p>
-            <p className="mt-0.5 text-base font-bold sm:text-lg">
+            <p className="mt-1 text-base font-semibold tracking-tight text-foreground sm:text-lg">
               {cardAmount != null ? formatCurrency(cardAmount) : "—"}
             </p>
           </div>
@@ -158,21 +166,15 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
                 value={cardInput}
                 onChange={(e) => setCardInput(e.target.value)}
                 placeholder="Prévisionnel app CA"
-                className="border-white/30 bg-white/95 text-foreground"
               />
-              <Button
-                size="sm"
-                onClick={handleSaveCard}
-                disabled={pending}
-                className="shrink-0 bg-white text-surface-hero hover:bg-white/90"
-              >
+              <Button size="sm" onClick={handleSaveCard} disabled={pending} className="h-10 shrink-0">
                 OK
               </Button>
               <Button
                 size="sm"
                 variant="ghost"
                 onClick={() => setEditingCard(false)}
-                className="text-surface-hero-foreground hover:bg-white/10"
+                className="h-10 shrink-0"
               >
                 Annuler
               </Button>
@@ -182,9 +184,9 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
               size="sm"
               variant="secondary"
               onClick={() => setEditingCard(true)}
-              className="w-full border border-white/15 bg-white/10 text-surface-hero-foreground hover:bg-white/15 sm:w-auto"
+              className="h-10 w-full sm:w-auto"
             >
-              <CreditCard className="mr-2 h-4 w-4" />
+              <CreditCard className="h-4 w-4" />
               {cardAmount != null ? "Modifier en cours carte" : "Saisir en cours carte"}
             </Button>
           )}
@@ -192,7 +194,7 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
           <button
             type="button"
             onClick={() => setSettingsOpen((o) => !o)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-surface-hero-foreground/90 transition hover:bg-white/10"
+            className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground transition hover:bg-white/5 hover:text-foreground"
           >
             <Settings2 className="h-4 w-4" />
             Réglages salaire & paye
@@ -203,9 +205,9 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
         </div>
 
         {settingsOpen && (
-          <div className="rounded-xl border border-white/20 bg-black/10 p-4 backdrop-blur-sm">
+          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-4">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <label className="space-y-1 text-xs">
+              <label className="space-y-1.5 text-xs text-muted-foreground">
                 <span>Salaire net (€)</span>
                 <Input
                   type="number"
@@ -213,10 +215,9 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
                   step="10"
                   value={salaryInput}
                   onChange={(e) => setSalaryInput(e.target.value)}
-                  className="border-white/30 bg-white/90 text-foreground"
                 />
               </label>
-              <label className="space-y-1 text-xs">
+              <label className="space-y-1.5 text-xs text-muted-foreground">
                 <span>Tickets resto (€)</span>
                 <Input
                   type="number"
@@ -224,10 +225,9 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
                   step="10"
                   value={voucherInput}
                   onChange={(e) => setVoucherInput(e.target.value)}
-                  className="border-white/30 bg-white/90 text-foreground"
                 />
               </label>
-              <label className="space-y-1 text-xs">
+              <label className="space-y-1.5 text-xs text-muted-foreground">
                 <span>Épargne / mois (€)</span>
                 <Input
                   type="number"
@@ -235,10 +235,9 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
                   step="50"
                   value={savingsInput}
                   onChange={(e) => setSavingsInput(e.target.value)}
-                  className="border-white/30 bg-white/90 text-foreground"
                 />
               </label>
-              <label className="space-y-1 text-xs">
+              <label className="space-y-1.5 text-xs text-muted-foreground">
                 <span>Paye du (jour)</span>
                 <Input
                   type="number"
@@ -246,10 +245,9 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
                   max="28"
                   value={paydayStartInput}
                   onChange={(e) => setPaydayStartInput(e.target.value)}
-                  className="border-white/30 bg-white/90 text-foreground"
                 />
               </label>
-              <label className="space-y-1 text-xs">
+              <label className="space-y-1.5 text-xs text-muted-foreground">
                 <span>Paye au (jour)</span>
                 <Input
                   type="number"
@@ -257,24 +255,17 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
                   max="28"
                   value={paydayEndInput}
                   onChange={(e) => setPaydayEndInput(e.target.value)}
-                  className="border-white/30 bg-white/90 text-foreground"
                 />
               </label>
             </div>
             <div className="mt-4 flex gap-2">
-              <Button
-                size="sm"
-                onClick={handleSaveSettings}
-                disabled={pending}
-                className="bg-white text-surface-hero hover:bg-white/90"
-              >
+              <Button size="sm" onClick={handleSaveSettings} disabled={pending}>
                 {pending ? "Enregistrement…" : "Enregistrer"}
               </Button>
               <Button
                 size="sm"
                 variant="ghost"
                 onClick={() => setSettingsOpen(false)}
-                className="text-surface-hero-foreground hover:bg-white/10"
               >
                 Fermer
               </Button>

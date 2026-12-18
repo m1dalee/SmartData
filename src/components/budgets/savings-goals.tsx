@@ -55,12 +55,19 @@ export function SavingsGoalsSection({ goals }: { goals: SavingsGoal[] }) {
           const progress = Math.min(100, (goal.currentAmount / goal.targetAmount) * 100);
           const isMain = goal.name === MAIN_SAVINGS_GOAL.name;
           return (
-            <Card key={goal.id} className={isMain ? "border-emerald-300 bg-emerald-50/30" : undefined}>
+            <Card
+              key={goal.id}
+              className={
+                isMain
+                  ? "border-[#9f8afc]/25 bg-gradient-to-br from-[#9f8afc]/[0.09] via-[#0e0e10] to-[#0e0e10]"
+                  : undefined
+              }
+            >
               <CardHeader>
-                <CardTitle className="text-base flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2 text-base">
                   {goal.name}
                   {isMain && (
-                    <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-normal text-white">
+                    <span className="rounded-full border border-[#9f8afc]/30 bg-[#9f8afc]/10 px-2 py-0.5 text-[11px] font-medium text-[#c9beff]">
                       Sync auto
                     </span>
                   )}
@@ -68,10 +75,14 @@ export function SavingsGoalsSection({ goals }: { goals: SavingsGoal[] }) {
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex justify-between text-sm">
-                  <span>{formatCurrency(goal.currentAmount)}</span>
-                  <span className="text-muted-foreground">sur {formatCurrency(goal.targetAmount)}</span>
+                  <span className="text-2xl font-semibold tracking-tight">
+                    {formatCurrency(goal.currentAmount)}
+                  </span>
+                  <span className="self-end text-muted-foreground">
+                    sur {formatCurrency(goal.targetAmount)}
+                  </span>
                 </div>
-                <Progress value={progress} className={isMain ? "h-3 [&>div]:bg-emerald-600" : undefined} />
+                <Progress value={progress} className="h-2" />
                 {isMain && (
                   <p className="text-xs text-muted-foreground">
                     Mis à jour depuis vos revenus − dépenses (toutes transactions)

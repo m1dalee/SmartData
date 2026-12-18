@@ -1,12 +1,12 @@
-{
+﻿{
   "name": "SmartData — Finances perso",
   "short_name": "SmartData",
   "description": "Suivi budget, épargne 30K et import CSV bancaire",
   "start_url": "/import",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1e2139",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "fr",
   "orientation": "portrait-primary",
   "icons": [

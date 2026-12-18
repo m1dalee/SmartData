@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { formatCurrency } from "@/lib/format";
@@ -26,12 +26,12 @@ export function CategoryBars({ data, totalExpenses }: { data: CategoryBreakdown[
             <Link
               key={cat.categoryId}
               href={`/transactions?category=${cat.categoryId}`}
-              className="group block space-y-2 rounded-lg p-2 transition-colors hover:bg-muted/50"
+              className="group block space-y-2 rounded-lg p-2 transition-colors hover:bg-white/[0.04]"
             >
               <div className="flex items-center justify-between text-sm">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: cat.color }} />
-                  <span className="font-medium group-hover:text-brand">{cat.categoryName}</span>
+                  <span className="font-medium group-hover:text-[#b4a4ff]">{cat.categoryName}</span>
                   <span className="text-muted-foreground">({cat.count})</span>
                 </div>
                 <div className="flex items-center gap-1 text-right">
@@ -45,7 +45,7 @@ export function CategoryBars({ data, totalExpenses }: { data: CategoryBreakdown[
           ))
         )}
         {data.length > 0 && (
-          <Link href="/transactions" className="block pt-2 text-center text-sm font-semibold text-brand hover:underline">
+          <Link href="/transactions" className="block pt-2 text-center text-sm font-semibold text-[#b4a4ff] hover:underline">
             Gérer tous les paiements →
           </Link>
         )}

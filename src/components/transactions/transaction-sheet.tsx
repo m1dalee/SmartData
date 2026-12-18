@@ -15,6 +15,7 @@ import { PROVIDER_LABELS } from "@/lib/import/payment-lookup";
 import { MONEY_MOVEMENT_CATEGORY } from "@/lib/import/transfer-detector";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -115,13 +116,15 @@ export function TransactionSheet({ row, categories, open, onOpenChange }: Props)
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="overflow-y-auto sm:max-w-md">
-        <SheetHeader>
+        <SheetHeader className="p-5 pb-0">
           <SheetTitle className="pr-8 text-left leading-snug">{row.transaction.label}</SheetTitle>
           <SheetDescription asChild>
             <div className="space-y-1 text-left">
               <p>{new Date(row.transaction.date).toLocaleDateString("fr-FR", { dateStyle: "full" })}</p>
               <p
-                className={`text-lg font-bold ${row.transaction.amount >= 0 ? "text-emerald-600" : "text-rose-600"}`}
+                className={`text-2xl font-semibold tracking-tight ${
+                  row.transaction.amount >= 0 ? "text-money-in" : "text-money-out"
+                }`}
               >
                 {formatCurrency(row.transaction.amount)}
               </p>
@@ -129,7 +132,7 @@ export function TransactionSheet({ row, categories, open, onOpenChange }: Props)
           </SheetDescription>
         </SheetHeader>
 
-        <div className="mt-6 space-y-5">
+        <div className="mt-6 space-y-5 px-5 pb-6">
           <div className="flex flex-wrap gap-2">
             <Badge variant="outline">{row.transaction.source === "import" ? "Import banque" : "Manuel"}</Badge>
             <Badge variant="outline">{row.transaction.type === "expense" ? "Dépense" : "Revenu"}</Badge>
@@ -160,29 +163,30 @@ export function TransactionSheet({ row, categories, open, onOpenChange }: Props)
           </div>
 
           <Button variant="outline" className="w-full" onClick={handleLookup} disabled={pending}>
-            <Search className="mr-2 h-4 w-4" />
+            <Search className="mr-1 h-4 w-4" />
             {pending ? "Recherche..." : "Rechercher l'origine du paiement"}
           </Button>
           {lookupMessage && (
-            <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">{lookupMessage}</p>
+            <p className="rounded-xl border border-border bg-[#0a0a0b] p-3 text-sm text-muted-foreground">
+              {lookupMessage}
+            </p>
           )}
 
           <div
-            className={`space-y-3 rounded-xl border-2 p-4 transition-colors ${
+            className={`space-y-3 rounded-2xl border p-4 transition-colors ${
               applyToAll && canApplyToAll
-                ? "border-brand/40 bg-brand/5"
-                : "border-border bg-muted/40"
+                ? "border-[#9f8afc]/25 bg-[#9f8afc]/[0.06]"
+                : "border-border bg-[#0a0a0b]"
             }`}
           >
             <div className="flex items-center gap-2">
-              <Tags className="h-4 w-4 text-brand" />
-              <Label htmlFor="keyword" className="text-base font-semibold">
+              <Tags className="h-4 w-4 text-[#b4a4ff]" />
+              <Label htmlFor="keyword" className="text-base font-semibold text-foreground">
                 Mot-clé
               </Label>
             </div>
-            <input
+            <Input
               id="keyword"
-              className="flex h-10 w-full rounded-md border bg-background px-3 text-sm font-medium"
               value={keyword}
               placeholder="Ex: CARREFOUR, NETFLIX, SNCF..."
               onChange={(e) => {
@@ -193,20 +197,20 @@ export function TransactionSheet({ row, categories, open, onOpenChange }: Props)
               }}
             />
             <p className="text-sm text-muted-foreground">
-              <strong>{similarCount}</strong> paiement{similarCount > 1 ? "s" : ""} contien
-              {similarCount > 1 ? "nent" : "t"} « <strong>{keyword || "…"}</strong> »
+              <strong className="text-foreground">{similarCount}</strong> paiement{similarCount > 1 ? "s" : ""} contien
+              {similarCount > 1 ? "nent" : "t"} « <strong className="text-foreground">{keyword || "…"}</strong> »
             </p>
 
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border bg-background p-3">
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-[#0a0a0b] p-3">
               <input
                 type="checkbox"
                 checked={applyToAll}
                 onChange={(e) => setApplyToAll(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-brand/50 accent-[var(--brand)]"
+                className="mt-0.5 h-4 w-4 rounded accent-[#9f8afc]"
               />
               <div>
-                <p className="text-sm font-semibold">Appliquer à tous les paiements avec ce mot-clé</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[13px] font-medium text-foreground">Appliquer à tous les paiements avec ce mot-clé</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   Met à jour tous les paiements correspondants et mémorise la règle pour les futurs imports.
                 </p>
               </div>

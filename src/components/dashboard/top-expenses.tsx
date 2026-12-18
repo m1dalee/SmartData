@@ -12,7 +12,7 @@ export function TopExpenses({ expenses }: { expenses: TopExpense[] }) {
           <CardTitle>Plus grosses dépenses</CardTitle>
           <CardDescription>Top 5 du mois · cliquez pour classer</CardDescription>
         </div>
-        <Link href="/transactions" className="text-sm font-semibold text-brand hover:underline">
+        <Link href="/transactions" className="text-[13px] font-medium text-[#b4a4ff] hover:underline">
           Tout voir
         </Link>
       </CardHeader>
@@ -24,14 +24,14 @@ export function TopExpenses({ expenses }: { expenses: TopExpense[] }) {
             <Link
               key={expense.id}
               href={`/transactions?id=${expense.id}`}
-              className="flex items-center gap-3 rounded-lg border p-3 transition-colors hover:border-brand/30 hover:bg-brand/5"
+              className="flex items-center gap-3 rounded-2xl border border-border bg-[#0a0a0b] p-3.5 transition-colors hover:border-[#2a2a2f] hover:bg-[#101013]"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-500/10 text-sm font-bold text-rose-600">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.04] text-[13px] font-semibold text-muted-foreground">
                 {index + 1}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">{expense.label}</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="truncate text-[13px] font-medium">{expense.label}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {new Date(expense.date).toLocaleDateString("fr-FR")}
                   {expense.categoryName && (
                     <>
@@ -41,7 +41,9 @@ export function TopExpenses({ expenses }: { expenses: TopExpense[] }) {
                   )}
                 </p>
               </div>
-              <span className="shrink-0 font-semibold text-rose-600">-{formatCurrency(expense.amount)}</span>
+              <span className="shrink-0 text-[13px] font-semibold text-money-out">
+                -{formatCurrency(expense.amount)}
+              </span>
               <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
             </Link>
           ))

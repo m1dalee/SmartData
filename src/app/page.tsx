@@ -92,7 +92,7 @@ export default async function DashboardPage({ searchParams }: PageProps) {
           {(stats.monthBudgets.length > 0 || stats.goals.length > 0) && (
             <div className="space-y-4">
               {stats.monthBudgets.length > 0 && (
-                <Card className="rounded-2xl shadow-sm ring-1 ring-black/5">
+                <Card>
                   <CardHeader>
                     <CardTitle>Budgets du mois</CardTitle>
                   </CardHeader>
@@ -110,7 +110,7 @@ export default async function DashboardPage({ searchParams }: PageProps) {
                               {formatCurrency(spent)} / {formatCurrency(budget.amount)}
                             </span>
                           </div>
-                          <Progress value={progress} className={over ? "[&>div]:bg-money-out" : "[&>div]:bg-brand"} />
+                          <Progress value={progress} className={over ? "[&>div]:bg-[#ff8a6c]" : ""} />
                         </div>
                       );
                     })}
@@ -119,7 +119,7 @@ export default async function DashboardPage({ searchParams }: PageProps) {
               )}
 
               {stats.goals.length > 0 && (
-                <Card className="rounded-2xl shadow-sm ring-1 ring-black/5">
+                <Card>
                   <CardHeader>
                     <CardTitle>Objectifs d&apos;épargne</CardTitle>
                   </CardHeader>
@@ -132,7 +132,7 @@ export default async function DashboardPage({ searchParams }: PageProps) {
                             <span className="font-medium">{goal.name}</span>
                             <span className="text-muted-foreground">{progress.toFixed(0)} %</span>
                           </div>
-                          <Progress value={progress} className="[&>div]:bg-money-in" />
+                          <Progress value={progress} />
                           <p className="text-xs text-muted-foreground">
                             {formatCurrency(goal.currentAmount)} sur {formatCurrency(goal.targetAmount)}
                           </p>
@@ -148,7 +148,7 @@ export default async function DashboardPage({ searchParams }: PageProps) {
 
         <MonthlyRecapTable data={stats.last12Months} />
 
-        <Card className="rounded-2xl shadow-sm ring-1 ring-black/5">
+        <Card>
           <CardHeader>
             <CardTitle>Activité récente</CardTitle>
             <CardDescription>Cliquez pour catégoriser un paiement</CardDescription>

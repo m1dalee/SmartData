@@ -26,8 +26,9 @@ export default async function TransactionsPage({ searchParams }: PageProps) {
         uncategorizedCount > 0 ? (
           <Link
             href="/transactions?uncategorized=1"
-            className="inline-flex items-center rounded-full bg-white/15 px-3 py-1.5 text-sm font-semibold text-brand-foreground backdrop-blur-sm transition hover:bg-white/25"
+            className="inline-flex items-center gap-2 rounded-full border border-[#ffb86b]/30 bg-[#ffb86b]/[0.08] px-4 py-2 text-[13px] font-medium text-[#ffd9a8] transition hover:bg-[#ffb86b]/15"
           >
+            <span className="h-1.5 w-1.5 rounded-full bg-[#ffb86b]" />
             {uncategorizedCount} à classer
           </Link>
         ) : undefined
@@ -36,7 +37,7 @@ export default async function TransactionsPage({ searchParams }: PageProps) {
       <div className="mx-auto max-w-4xl space-y-4">
         {unknownCount > 0 && <AutoIdentifyButton unknownCount={unknownCount} />}
 
-        <Card className="rounded-2xl shadow-sm ring-1 ring-black/5">
+        <Card>
           <CardHeader>
             <CardTitle className="text-base">Ajouter manuellement</CardTitle>
           </CardHeader>
@@ -45,7 +46,7 @@ export default async function TransactionsPage({ searchParams }: PageProps) {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl shadow-sm ring-1 ring-black/5">
+        <Card>
           <CardHeader>
             <CardTitle>Tous vos paiements</CardTitle>
           </CardHeader>
