@@ -126,6 +126,153 @@
   box-shadow: 0 0 0 1px rgba(159, 138, 252, 0.35);
 }
 
+/* ---------------------------------------------------------------------------
+ * Liquid Glass — surfaces translucides, flou + saturation, reflets spéculaires
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .glass {
+    position: relative;
+    background-color: rgba(18, 18, 22, 0.5);
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(255, 255, 255, 0.032) 42%,
+      rgba(255, 255, 255, 0.014) 100%
+    );
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      inset 0 0 30px rgba(255, 255, 255, 0.025),
+      0 28px 64px -32px rgba(0, 0, 0, 0.9);
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        110% 70% at 14% -12%,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.04) 34%,
+        transparent 62%
+      ),
+      linear-gradient(112deg, transparent 42%, rgba(255, 255, 255, 0.045) 50%, transparent 58%);
+    opacity: 0.85;
+  }
+  /* Le contenu passe au-dessus du reflet */
+  .glass > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .glass-strong {
+    position: relative;
+    background-color: rgba(10, 10, 13, 0.64);
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.095) 0%,
+      rgba(255, 255, 255, 0.03) 45%,
+      rgba(255, 255, 255, 0.012) 100%
+    );
+    -webkit-backdrop-filter: blur(40px) saturate(190%);
+    backdrop-filter: blur(40px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      0 40px 90px -36px rgba(0, 0, 0, 0.95);
+  }
+
+  .glass-subtle {
+    background-color: rgba(8, 8, 10, 0.34);
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.018) 100%
+    );
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-pill {
+    background-color: rgba(18, 18, 22, 0.42);
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 12px 28px -16px rgba(0, 0, 0, 0.75);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong,
+  .glass-subtle,
+  .glass-pill {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: #0e0e10;
+  }
+}
+
+@keyframes aurora-drift-1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-48px, 36px, 0) scale(1.08);
+  }
+}
+@keyframes aurora-drift-2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(40px, -30px, 0) scale(1.1);
+  }
+}
+@keyframes aurora-drift-3 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-30px, -40px, 0) scale(1.06);
+  }
+}
+.animate-aurora-1 {
+  animation: aurora-drift-1 26s ease-in-out infinite;
+}
+.animate-aurora-2 {
+  animation: aurora-drift-2 32s ease-in-out infinite;
+}
+.animate-aurora-3 {
+  animation: aurora-drift-3 38s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-1,
+  .animate-aurora-2,
+  .animate-aurora-3 {
+    animation: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

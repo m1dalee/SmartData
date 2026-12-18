@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/app-shell";
+﻿import { AppShell } from "@/components/app-shell";
 import { TransactionForm } from "@/components/transactions/transaction-form";
 import { TransactionsExplorer } from "@/components/transactions/transactions-explorer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,7 +26,7 @@ export default async function TransactionsPage({ searchParams }: PageProps) {
         uncategorizedCount > 0 ? (
           <Link
             href="/transactions?uncategorized=1"
-            className="inline-flex items-center gap-2 rounded-full border border-[#ffb86b]/30 bg-[#ffb86b]/[0.08] px-4 py-2 text-[13px] font-medium text-[#ffd9a8] transition hover:bg-[#ffb86b]/15"
+            className="inline-flex items-center gap-2 rounded-full border border-[#ffb86b]/30 bg-[#ffb86b]/[0.08] px-4 py-2 text-[13px] font-medium text-[#ffd9a8] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl transition hover:bg-[#ffb86b]/15"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#ffb86b]" />
             {uncategorizedCount} à classer

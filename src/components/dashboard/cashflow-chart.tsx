@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Bar,
@@ -40,7 +40,7 @@ export function CashflowChart({ data }: { data: MonthlySummary[] }) {
   );
 
   return (
-    <article className="animate-fade-up stagger-5 rounded-3xl border border-border bg-card p-5 sm:p-6">
+    <article className="glass animate-fade-up stagger-5 rounded-3xl p-5 sm:p-6">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-[15px] font-semibold tracking-[-0.02em]">Total de mes comptes</h2>

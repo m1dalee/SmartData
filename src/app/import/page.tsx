@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+﻿import { Suspense } from "react";
 import { AppShell } from "@/components/app-shell";
 import { CsvImportForm } from "@/components/import/csv-import-form";
 import { MobileImportGuide } from "@/components/import/mobile-import-guide";
@@ -17,7 +17,7 @@ export default async function ImportPage() {
     >
       <div className="mx-auto max-w-3xl space-y-4">
         {ephemeralDb && (
-          <div className="rounded-3xl border border-[#ff8a6c]/30 bg-[#ff8a6c]/[0.08] px-5 py-4 text-sm text-[#ffd2c6]">
+          <div className="rounded-3xl border border-[#ff8a6c]/30 bg-[#ff8a6c]/[0.09] px-5 py-4 text-sm text-[#ffd2c6] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl">
             <p className="font-semibold">Base non persistante sur Vercel</p>
             <p className="mt-1 text-[#f0b8a8]">
               Turso n&apos;est pas configuré : tes imports peuvent disparaître après un redémarrage.

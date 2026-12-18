@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, PiggyBank } from "lucide-react";
+﻿import { ArrowDownRight, ArrowUpRight, PiggyBank } from "lucide-react";
 import { formatCurrency, formatPercent } from "@/lib/format";
 import type { DashboardStats } from "@/lib/types";
 
@@ -34,7 +34,7 @@ export function BalanceHero({
 }: Props) {
   return (
     <div className="animate-fade-up grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      <article className="relative overflow-hidden rounded-3xl border border-border bg-card p-5">
+      <article className="glass relative overflow-hidden rounded-3xl p-5">
         <div className="pointer-events-none absolute -top-10 -right-8 h-28 w-28 rounded-full bg-[#9f8afc]/20 blur-3xl" />
         <p className="text-[13px] font-medium text-muted-foreground">Épargne totale</p>
         <p className="mt-3 text-[32px] leading-none font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
@@ -45,7 +45,7 @@ export function BalanceHero({
         </p>
       </article>
 
-      <article className="rounded-3xl border border-border bg-card p-5">
+      <article className="glass rounded-3xl p-5">
         <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#86e3c6]/10 text-money-in">
             <ArrowUpRight className="h-4 w-4" />
@@ -60,7 +60,7 @@ export function BalanceHero({
         </div>
       </article>
 
-      <article className="rounded-3xl border border-border bg-card p-5">
+      <article className="glass rounded-3xl p-5">
         <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ff8a6c]/10 text-money-out">
             <ArrowDownRight className="h-4 w-4" />
@@ -75,7 +75,7 @@ export function BalanceHero({
         </div>
       </article>
 
-      <article className="rounded-3xl border border-border bg-card p-5">
+      <article className="glass rounded-3xl p-5">
         <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#9f8afc]/12 text-[#b4a4ff]">
             <PiggyBank className="h-4 w-4" />

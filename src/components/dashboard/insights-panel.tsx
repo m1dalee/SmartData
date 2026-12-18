@@ -1,4 +1,4 @@
-import { Lightbulb, TrendingDown, TrendingUp } from "lucide-react";
+﻿import { Lightbulb, TrendingDown, TrendingUp } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 import type { DashboardStats, Insight } from "@/lib/types";
 
@@ -16,13 +16,13 @@ export function InsightsPanel({
   averages: DashboardStats["averages"];
 }) {
   return (
-    <article className="animate-fade-up rounded-3xl border border-border bg-card p-5 sm:p-6">
+    <article className="glass animate-fade-up rounded-3xl p-5 sm:p-6">
       <div className="mb-4">
         <h2 className="text-[15px] font-semibold tracking-[-0.02em]">Analyses</h2>
         <p className="mt-0.5 text-[13px] text-muted-foreground">Résumé intelligent de votre mois</p>
       </div>
 
-      <div className="mb-4 grid grid-cols-3 gap-2 rounded-2xl border border-border bg-[#0a0a0b] p-3 text-center">
+      <div className="glass-subtle mb-4 grid grid-cols-3 gap-2 rounded-2xl p-3 text-center">
         <div>
           <p className="text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
             Moy. revenus
@@ -56,7 +56,7 @@ export function InsightsPanel({
           {insights.map((insight, i) => (
             <div
               key={i}
-              className="flex gap-3 rounded-2xl border border-border bg-[#0a0a0b] p-3.5"
+              className="glass-subtle flex gap-3 rounded-2xl p-3.5"
             >
               <InsightIcon type={insight.type} />
               <div>

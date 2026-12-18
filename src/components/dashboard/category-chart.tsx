@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
@@ -17,7 +17,7 @@ export function CategoryChart({
   const top = data.slice(0, 5);
 
   return (
-    <article className="animate-fade-up stagger-3 flex h-full flex-col rounded-3xl border border-border bg-card p-5 sm:p-6">
+    <article className="glass animate-fade-up stagger-3 flex h-full flex-col rounded-3xl p-5 sm:p-6">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-[15px] font-semibold tracking-[-0.02em]">Mon budget</h2>
@@ -25,18 +25,18 @@ export function CategoryChart({
         </div>
         <Link
           href="/budgets"
-          className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition hover:border-[#2a2a2f] hover:text-foreground"
+          className="glass-subtle rounded-full px-3 py-1 text-xs font-medium text-muted-foreground transition hover:bg-white/10 hover:text-foreground"
         >
           Gérer
         </Link>
       </div>
 
       <div className="mb-4 grid grid-cols-2 gap-3 text-sm">
-        <div className="rounded-2xl border border-border bg-[#0a0a0b] px-4 py-3">
+        <div className="glass-subtle rounded-2xl px-4 py-3">
           <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">Mes revenus</p>
           <p className="mt-1 font-semibold tracking-tight text-money-in">{formatCurrency(income)}</p>
         </div>
-        <div className="rounded-2xl border border-border bg-[#0a0a0b] px-4 py-3">
+        <div className="glass-subtle rounded-2xl px-4 py-3">
           <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">Mes dépenses</p>
           <p className="mt-1 font-semibold tracking-tight text-money-out">{formatCurrency(expenses)}</p>
         </div>

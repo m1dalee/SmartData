@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -57,7 +57,7 @@ export function CsvImportForm({
   return (
     <div className="space-y-6">
       {importedCount > 0 ? (
-        <div className="rounded-2xl border border-[#86e3c6]/20 bg-[#86e3c6]/[0.06] px-4 py-3 text-sm text-[#d7f7ee]">
+        <div className="rounded-2xl border border-[#86e3c6]/20 bg-[#86e3c6]/[0.07] px-4 py-3 text-sm text-[#d7f7ee] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl">
           <p>
             <strong>{importedCount}</strong> transaction(s) en base.
           </p>
@@ -72,7 +72,7 @@ export function CsvImportForm({
           </Link>
         </div>
       ) : (
-        <p className="rounded-2xl border border-border bg-[#0a0a0b] px-4 py-3 text-sm text-muted-foreground">
+        <p className="glass-subtle rounded-2xl px-4 py-3 text-sm text-muted-foreground">
           Importez un CSV Crédit Agricole pour alimenter votre budget et votre objectif 30K.
         </p>
       )}
@@ -106,7 +106,7 @@ export function CsvImportForm({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="group flex w-full cursor-pointer flex-col items-center gap-3 rounded-3xl border border-dashed border-[#2a2a2f] bg-[#0a0a0b] px-4 py-10 text-center transition hover:border-[#9f8afc]/50 hover:bg-[#9f8afc]/[0.04] active:scale-[0.995]"
+            className="glass group flex w-full cursor-pointer flex-col items-center gap-3 rounded-3xl border-dashed border-white/15 px-4 py-10 text-center transition hover:border-[#9f8afc]/50 hover:bg-[#9f8afc]/[0.05] active:scale-[0.995]"
           >
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-aurora text-[#09090b] shadow-[0_12px_44px_-12px_rgba(159,138,252,0.7)] transition-transform duration-200 group-hover:scale-105">
               <FileUp className="h-6 w-6" />
@@ -124,7 +124,7 @@ export function CsvImportForm({
           </p>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-card p-4 text-sm">
+        <label className="glass-subtle flex cursor-pointer items-start gap-3 rounded-2xl p-4 text-sm">
           <input type="checkbox" name="keepExisting" className="mt-0.5 h-4 w-4 rounded accent-[#9f8afc]" />
           <span>
             <strong className="font-medium text-foreground">Ajouter sans remplacer</strong>

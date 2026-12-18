@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -81,17 +81,17 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
   };
 
   return (
-    <article className="animate-fade-up relative overflow-hidden rounded-3xl border border-border bg-[#0e0e10]">
+    <article className="glass animate-fade-up relative overflow-hidden rounded-3xl">
       <div className="pointer-events-none absolute -top-24 right-0 h-56 w-56 rounded-full bg-[#9f8afc]/20 blur-[90px]" />
       <div className="pointer-events-none absolute -top-10 right-28 h-40 w-40 rounded-full bg-[#7fd4f0]/10 blur-[80px]" />
       <div className="pointer-events-none absolute top-0 -right-10 h-40 w-40 rounded-full bg-[#ff8a6c]/10 blur-[80px]" />
 
-      <div className="relative border-b border-border px-5 py-4 sm:px-6">
+      <div className="relative border-b border-white/[0.07] px-5 py-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[11px] font-medium tracking-[0.18em] text-muted-foreground uppercase">
             Budget · {plan.payCycleLabel}
           </p>
-          <span className="rounded-full border border-[#26262a] bg-white/[0.03] px-3 py-1 text-xs font-medium text-muted-foreground">
+          <span className="glass-subtle rounded-full px-3 py-1 text-xs font-medium text-muted-foreground">
             {paydayHint}
           </span>
         </div>
@@ -127,7 +127,7 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
         </div>
 
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-3 text-center sm:p-4">
+          <div className="glass-subtle rounded-2xl p-3 text-center sm:p-4">
             <Wallet className="mx-auto h-4 w-4 text-[#7fd4f0]" />
             <p className="mt-2 text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
               À vivre
@@ -136,7 +136,7 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
               {formatCurrency(plan.spendingEnvelope)}
             </p>
           </div>
-          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-3 text-center sm:p-4">
+          <div className="glass-subtle rounded-2xl p-3 text-center sm:p-4">
             <PiggyBank className="mx-auto h-4 w-4 text-[#b4a4ff]" />
             <p className="mt-2 text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
               Épargne
@@ -145,7 +145,7 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
               {formatCurrency(plan.monthlySavingsTarget)}
             </p>
           </div>
-          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-3 text-center sm:p-4">
+          <div className="glass-subtle rounded-2xl p-3 text-center sm:p-4">
             <CreditCard className="mx-auto h-4 w-4 text-[#ffb08f]" />
             <p className="mt-2 text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
               Carte CB
@@ -205,7 +205,7 @@ export function MonthlyPlanCard(plan: MonthlyPlan) {
         </div>
 
         {settingsOpen && (
-          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-4">
+          <div className="glass-subtle rounded-2xl p-4">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <label className="space-y-1.5 text-xs text-muted-foreground">
                 <span>Salaire net (€)</span>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatRelativeImportDate } from "@/lib/format";
@@ -26,7 +26,7 @@ export function ImportReminderBanner({
   if (!needsImport && !stale) return null;
 
   return (
-    <div className="rounded-3xl border border-[#ffb86b]/25 bg-[#ffb86b]/[0.08] px-5 py-4 text-[#ffe3c2] sm:flex sm:items-center sm:justify-between sm:gap-4">
+    <div className="rounded-3xl border border-[#ffb86b]/25 bg-[#ffb86b]/[0.08] px-5 py-4 text-[#ffe3c2] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl sm:flex sm:items-center sm:justify-between sm:gap-4">
       <div className="flex gap-3">
         <Upload className="mt-0.5 h-5 w-5 shrink-0 text-[#ffb86b]" />
         <div className="text-sm">

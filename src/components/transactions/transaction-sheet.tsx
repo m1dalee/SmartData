@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
@@ -167,16 +167,16 @@ export function TransactionSheet({ row, categories, open, onOpenChange }: Props)
             {pending ? "Recherche..." : "Rechercher l'origine du paiement"}
           </Button>
           {lookupMessage && (
-            <p className="rounded-xl border border-border bg-[#0a0a0b] p-3 text-sm text-muted-foreground">
+            <p className="glass-subtle rounded-xl p-3 text-sm text-muted-foreground">
               {lookupMessage}
             </p>
           )}
 
           <div
-            className={`space-y-3 rounded-2xl border p-4 transition-colors ${
+            className={`space-y-3 rounded-2xl p-4 transition-colors ${
               applyToAll && canApplyToAll
-                ? "border-[#9f8afc]/25 bg-[#9f8afc]/[0.06]"
-                : "border-border bg-[#0a0a0b]"
+                ? "border border-[#9f8afc]/30 bg-[#9f8afc]/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
+                : "glass-subtle"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -201,7 +201,7 @@ export function TransactionSheet({ row, categories, open, onOpenChange }: Props)
               {similarCount > 1 ? "nent" : "t"} « <strong className="text-foreground">{keyword || "…"}</strong> »
             </p>
 
-            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-[#0a0a0b] p-3">
+            <label className="glass-subtle flex cursor-pointer items-start gap-3 rounded-xl p-3">
               <input
                 type="checkbox"
                 checked={applyToAll}

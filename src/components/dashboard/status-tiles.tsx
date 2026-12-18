@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { CheckCircle2, CloudSun, Sun, Tags } from "lucide-react";
 import type { Insight } from "@/lib/types";
 
@@ -18,7 +18,7 @@ export function StatusTiles({
 
   return (
     <div className="animate-fade-up stagger-2 grid gap-3 sm:grid-cols-2">
-      <article className="rounded-3xl border border-border bg-card p-5">
+      <article className="glass rounded-3xl p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-[15px] font-semibold tracking-[-0.02em]">Mes prévisions</h2>
@@ -31,7 +31,7 @@ export function StatusTiles({
           />
         </div>
         {insights[0] ? (
-          <p className="mt-4 line-clamp-2 rounded-2xl border border-border bg-[#0a0a0b] px-4 py-3 text-[13px] text-muted-foreground">
+          <p className="glass-subtle mt-4 line-clamp-2 rounded-2xl px-4 py-3 text-[13px] text-muted-foreground">
             <span className="font-semibold text-foreground">{insights[0].title}</span>
             {" — "}
             {insights[0].description}
@@ -45,7 +45,7 @@ export function StatusTiles({
 
       <Link
         href={uncategorizedCount > 0 ? "/transactions?uncategorized=1" : "/transactions"}
-        className="group rounded-3xl border border-border bg-card p-5 transition hover:border-[#2a2a2f] hover:bg-[#101013]"
+        className="glass group rounded-3xl p-5 transition duration-200 hover:brightness-110"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -62,7 +62,7 @@ export function StatusTiles({
             )}
           </div>
           {uncategorizedCount > 0 ? (
-            <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-border bg-[#0a0a0b] text-[#b4a4ff]">
+            <span className="glass-subtle relative flex h-11 w-11 items-center justify-center rounded-full text-[#b4a4ff]">
               <Tags className="h-5 w-5" />
               <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#f5f5f7] px-1 text-[10px] font-bold text-[#09090b]">
                 {uncategorizedCount}

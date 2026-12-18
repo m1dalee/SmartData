@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { Smartphone, Share, SquarePlus, Upload } from "lucide-react";
 
 export function MobileImportGuide() {
   return (
     <div className="space-y-4">
-      <div className="rounded-3xl border border-[#9f8afc]/20 bg-gradient-to-br from-[#9f8afc]/[0.09] via-[#0e0e10] to-[#7fd4f0]/[0.05] p-5">
+      <div className="glass rounded-3xl bg-gradient-to-br from-[#9f8afc]/[0.14] via-transparent to-[#7fd4f0]/[0.08] p-5">
         <div className="mb-3 flex items-center gap-2.5 text-[#b4a4ff]">
           <Smartphone className="h-5 w-5" />
           <h3 className="text-[15px] font-semibold tracking-[-0.02em]">Installer sur iPhone (30 s)</h3>
@@ -30,7 +30,7 @@ export function MobileImportGuide() {
         </ol>
       </div>
 
-      <div className="rounded-3xl border border-border bg-card p-5">
+      <div className="glass rounded-3xl p-5">
         <div className="mb-3 flex items-center gap-2.5">
           <Upload className="h-5 w-5 text-[#7fd4f0]" />
           <h3 className="text-[15px] font-semibold tracking-[-0.02em]">Export Crédit Agricole sur iPhone</h3>

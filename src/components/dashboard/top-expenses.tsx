@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/format";
 import type { TopExpense } from "@/lib/types";
@@ -24,7 +24,7 @@ export function TopExpenses({ expenses }: { expenses: TopExpense[] }) {
             <Link
               key={expense.id}
               href={`/transactions?id=${expense.id}`}
-              className="flex items-center gap-3 rounded-2xl border border-border bg-[#0a0a0b] p-3.5 transition-colors hover:border-[#2a2a2f] hover:bg-[#101013]"
+              className="glass-subtle flex items-center gap-3 rounded-2xl p-3.5 transition-colors hover:bg-white/[0.05]"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.04] text-[13px] font-semibold text-muted-foreground">
                 {index + 1}

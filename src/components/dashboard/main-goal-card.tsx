@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
@@ -49,7 +49,7 @@ export function MainGoalCard({
   };
 
   return (
-    <article className="animate-fade-up stagger-6 relative overflow-hidden rounded-3xl border border-border bg-card p-5 sm:p-6">
+    <article className="glass animate-fade-up stagger-6 relative overflow-hidden rounded-3xl p-5 sm:p-6">
       <div className="pointer-events-none absolute -top-12 -right-10 h-36 w-36 rounded-full bg-[#9f8afc]/15 blur-3xl" />
 
       <div className="relative space-y-5">
@@ -82,7 +82,7 @@ export function MainGoalCard({
         </div>
 
         <div className="grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-3.5">
+          <div className="glass-subtle rounded-2xl p-3.5">
             <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
               Épargne ce mois
             </p>
@@ -94,7 +94,7 @@ export function MainGoalCard({
               {formatCurrency(monthlySavings)}
             </p>
           </div>
-          <div className="rounded-2xl border border-border bg-[#0a0a0b] p-3.5">
+          <div className="glass-subtle rounded-2xl p-3.5">
             <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
               Depuis vos imports
             </p>
@@ -109,7 +109,7 @@ export function MainGoalCard({
         </div>
 
         {livretDeposits > 0 && (
-          <div className="rounded-2xl border border-[#7fd4f0]/20 bg-[#7fd4f0]/[0.06] p-3.5 text-xs text-[#cfeef8]">
+          <div className="rounded-2xl border border-[#7fd4f0]/20 bg-[#7fd4f0]/[0.07] p-3.5 text-xs text-[#cfeef8] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
             <p>
               Virements Livret détectés :{" "}
               <strong>{formatCurrency(livretDeposits)}</strong> vers ton Livret
@@ -136,9 +136,9 @@ export function MainGoalCard({
           <p className="text-sm font-semibold text-money-in">Objectif 30 000 € atteint !</p>
         )}
 
-        <div className="space-y-2 rounded-2xl border border-border bg-[#0a0a0b] p-3.5">
+        <div className="space-y-2 glass-subtle rounded-2xl p-3.5">
           {needsBaseline && (
-            <div className="rounded-xl border border-[#ffb86b]/25 bg-[#ffb86b]/10 p-3 text-sm text-[#ffe3c2]">
+            <div className="rounded-xl border border-[#ffb86b]/25 bg-[#ffb86b]/10 p-3 text-sm text-[#ffe3c2] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl">
               Ton Livret n&apos;apparaît pas dans le CSV du compte courant. Indique ton{" "}
               <strong>solde épargne total</strong> (ex. 4 000 €) pour un suivi correct.
             </div>

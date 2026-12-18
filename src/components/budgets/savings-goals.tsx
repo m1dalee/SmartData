@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useTransition } from "react";
 import { createBudget, createSavingsGoal } from "@/app/actions/budgets";
@@ -59,7 +59,7 @@ export function SavingsGoalsSection({ goals }: { goals: SavingsGoal[] }) {
               key={goal.id}
               className={
                 isMain
-                  ? "border-[#9f8afc]/25 bg-gradient-to-br from-[#9f8afc]/[0.09] via-[#0e0e10] to-[#0e0e10]"
+                  ? "glass border-[#9f8afc]/25 bg-gradient-to-br from-[#9f8afc]/[0.14] via-transparent to-transparent"
                   : undefined
               }
             >

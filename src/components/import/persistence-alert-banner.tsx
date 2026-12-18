@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { AlertTriangle, Database } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ImportPersistenceStatus } from "@/lib/db/import-persistence";
@@ -31,8 +31,8 @@ export function PersistenceAlertBanner({
     <div
       className={`rounded-3xl border px-5 py-4 sm:flex sm:items-start sm:justify-between sm:gap-4 ${
         isCritical
-          ? "border-[#ff8a6c]/30 bg-[#ff8a6c]/[0.08] text-[#ffd2c6]"
-          : "border-[#ffb86b]/25 bg-[#ffb86b]/[0.08] text-[#ffe3c2]"
+          ? "border-[#ff8a6c]/30 bg-[#ff8a6c]/[0.09] text-[#ffd2c6] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl"
+          : "border-[#ffb86b]/25 bg-[#ffb86b]/[0.08] text-[#ffe3c2] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl"
       }`}
     >
       <div className="flex gap-3">

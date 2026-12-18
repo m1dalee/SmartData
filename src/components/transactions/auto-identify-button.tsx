@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -16,7 +16,7 @@ export function AutoIdentifyButton({ unknownCount }: { unknownCount: number }) {
   const [details, setDetails] = useState<string[]>([]);
 
   return (
-    <div className="space-y-3 rounded-3xl border border-[#9f8afc]/20 bg-gradient-to-br from-[#9f8afc]/[0.08] via-[#0e0e10] to-[#7fd4f0]/[0.04] p-5">
+    <div className="glass space-y-3 rounded-3xl bg-gradient-to-br from-[#9f8afc]/[0.14] via-transparent to-[#7fd4f0]/[0.08] p-5">
       <div>
         <p className="text-[15px] font-semibold tracking-[-0.02em] text-foreground">
           {unknownCount} paiement{unknownCount > 1 ? "s" : ""} non identifié{unknownCount > 1 ? "s" : ""}
@@ -61,7 +61,7 @@ export function AutoIdentifyButton({ unknownCount }: { unknownCount: number }) {
 
       {message && <p className="text-sm text-foreground">{message}</p>}
       {details.length > 0 && (
-        <ul className="max-h-40 overflow-y-auto rounded-xl border border-border bg-[#0a0a0b] p-2.5 text-xs text-muted-foreground">
+        <ul className="glass-subtle max-h-40 overflow-y-auto rounded-xl p-2.5 text-xs text-muted-foreground">
           {details.map((line, i) => (
             <li key={i} className="py-0.5">
               {line}

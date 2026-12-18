@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   Bar,
@@ -27,7 +27,7 @@ export function SpendingChart({ data }: { data: MonthlySummary[] }) {
   const hasData = last6.some((m) => m.income > 0 || m.expenses > 0);
 
   return (
-    <article className="animate-fade-up stagger-4 flex h-full flex-col rounded-3xl border border-border bg-card p-5 sm:p-6">
+    <article className="glass animate-fade-up stagger-4 flex h-full flex-col rounded-3xl p-5 sm:p-6">
       <div className="mb-1 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-[15px] font-semibold tracking-[-0.02em]">Mon épargne</h2>

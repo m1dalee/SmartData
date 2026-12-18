@@ -9,16 +9,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[#f5f5f7] text-[#09090b] hover:bg-white",
+        default:
+          "bg-[#f5f5f7] text-[#09090b] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(0,0,0,0.08),0_12px_32px_-14px_rgba(255,255,255,0.3)] hover:bg-white",
         gradient:
-          "bg-aurora text-[#09090b] shadow-[0_10px_36px_-12px_rgba(159,138,252,0.75)] hover:brightness-110",
+          "bg-aurora text-[#09090b] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-1px_0_rgba(0,0,0,0.12),0_12px_40px_-14px_rgba(159,138,252,0.8)] hover:brightness-110",
         outline:
-          "border-[#26262a] bg-transparent text-foreground hover:border-[#3a3a40] hover:bg-[#141416]",
+          "border border-white/10 bg-white/[0.03] text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl hover:border-white/15 hover:bg-white/[0.08]",
         secondary:
-          "border border-white/5 bg-[#1c1c1f] text-foreground hover:bg-[#26262a]",
+          "border border-white/10 bg-white/[0.07] text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-xl hover:bg-white/[0.12]",
         ghost: "text-[#a1a1aa] hover:bg-white/6 hover:text-foreground",
         destructive:
-          "border border-[#ff8a6c]/20 bg-[#ff8a6c]/12 text-[#ff8a6c] hover:bg-[#ff8a6c]/20",
+          "border border-[#ff8a6c]/25 bg-[#ff8a6c]/12 text-[#ff8a6c] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl hover:bg-[#ff8a6c]/20",
         link: "text-[#9f8afc] underline-offset-4 hover:underline",
       },
       size: {

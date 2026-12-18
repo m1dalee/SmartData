@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import type { TransactionRow } from "@/app/actions/transactions";
@@ -96,7 +96,7 @@ export function TransactionsExplorer({
               className="pl-10"
             />
           </div>
-          <div className="inline-flex shrink-0 self-start rounded-full border border-border bg-[#0a0a0b] p-1 sm:self-auto">
+          <div className="glass-pill inline-flex shrink-0 self-start rounded-full p-1 sm:self-auto">
             <button
               type="button"
               onClick={() => setGroupMode("date")}
@@ -135,7 +135,7 @@ export function TransactionsExplorer({
               "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
               categoryFilter === "all" && !showUncategorized
                 ? "border-transparent bg-[#f5f5f7] text-[#09090b]"
-                : "border-border bg-[#0a0a0b] text-muted-foreground hover:border-[#2a2a2f] hover:text-foreground",
+                : "border-white/10 bg-white/[0.03] text-muted-foreground backdrop-blur-xl hover:bg-white/[0.07] hover:text-foreground",
             )}
           >
             Tous ({rows.length})
@@ -173,7 +173,7 @@ export function TransactionsExplorer({
                   "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
                   categoryFilter === String(cat.id) && !showUncategorized
                     ? "border-transparent text-white"
-                    : "border-border bg-[#0a0a0b] text-muted-foreground hover:border-[#2a2a2f] hover:text-foreground",
+                    : "border-white/10 bg-white/[0.03] text-muted-foreground backdrop-blur-xl hover:bg-white/[0.07] hover:text-foreground",
                 )}
                 style={
                   categoryFilter === String(cat.id) && !showUncategorized
@@ -213,13 +213,13 @@ export function TransactionsExplorer({
                       {formatCurrency(groupTotal)}
                     </span>
                   </div>
-                  <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-[#0a0a0b]">
+                  <div className="glass-subtle divide-y divide-white/[0.06] overflow-hidden rounded-2xl">
                     {groupRows.map((row) => (
                       <button
                         key={row.transaction.id}
                         type="button"
                         onClick={() => openRow(row)}
-                        className="flex w-full cursor-pointer items-center gap-3 p-4 text-left transition-colors hover:bg-white/[0.03]"
+                        className="flex w-full cursor-pointer items-center gap-3 p-4 text-left transition-colors hover:bg-white/[0.04]"
                       >
                         <div
                           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
